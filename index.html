@@ -4,388 +4,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="GAMEZONE – odkrywaj darmowe gry komputerowe, promocje, recenzje i poradniki.">
-<title>GAMEZONE – Świat gier komputerowych</title>
+<meta name="description" content="GAMEZONE – darmowe gry, promocje, rankingi i poradniki gamingowe.">
+<title>GAMEZONE – Świat Gier</title>
 <style>
 :root {
-  --bg: #090e19;
-  --panel: #121b2c;
-  --panel2: #1a2740;
-  --text: #f3f6ff;
-  --muted: #9baac2;
-  --blue: #438cff;
-  --cyan: #31d9e8;
+  --bg:#090d18;
+  --panel:#121a2b;
+  --panel2:#19243a;
+  --text:#f2f5ff;
+  --muted:#a5b0c7;
+  --blue:#3985ff;
+  --cyan:#35d5e8;
+  --green:#42df9b;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
-a { color: inherit; text-decoration: none; }
-header {
-  background: #0d1525;
-  border-bottom: 1px solid #26334b;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+header{
+  position:sticky;top:0;z-index:10;
+  background:#0b1120ed;backdrop-filter:blur(12px);
+  border-bottom:1px solid #25334b;
 }
-.nav {
-  max-width: 1150px;
-  margin: auto;
-  padding: 17px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+nav{
+  max-width:1200px;margin:auto;padding:17px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
 }
-.logo { font-size: 25px; font-weight: 900; }
-.logo span { color: var(--cyan); }
-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-nav a { color: var(--muted); font-size: 14px; }
-nav a:hover { color: white; }
-.hero {
-  max-width: 1150px;
-  margin: 35px auto;
-  padding: 65px 30px;
-  border-radius: 20px;
-  background: linear-gradient(120deg,#142c53,#173c62 55%,#17223e);
-  text-align: center;
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{color:var(--muted);text-decoration:none;margin-left:17px;font-size:14px}
+nav a:hover{color:white}
+.hero{
+  max-width:1200px;margin:35px auto;padding:65px 25px;
+  border-radius:22px;
+  background:linear-gradient(120deg,#172e57,#152044 55%,#202c48);
+  border:1px solid #30466e;
 }
-.tag {
-  color: var(--cyan);
-  font-weight: bold;
-  font-size: 12px;
-  letter-spacing: 2px;
+.hero h1{font-size:clamp(35px,6vw,65px);margin:0 0 15px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:#c3cee2;line-height:1.7;max-width:620px}
+.btn{
+  display:inline-block;background:var(--blue);color:white;
+  padding:13px 20px;border-radius:9px;text-decoration:none;
+  font-weight:bold;margin-top:12px;border:0;cursor:pointer;
 }
-.hero h1 { font-size: clamp(34px,6vw,58px); margin: 15px 0; }
-.hero h1 span { color: var(--cyan); }
-.hero p { color: #d0d9eb; line-height: 1.7; }
-.search {
-  max-width: 520px;
-  margin: 27px auto 0;
-  display: flex;
-  gap: 8px;
+.btn:hover{background:#2469d6}
+.container{max-width:1200px;margin:45px auto;padding:0 22px}
+.section-title{font-size:27px;margin-bottom:8px}
+.subtitle{color:var(--muted);margin-top:0;margin-bottom:23px}
+.search{
+  width:100%;padding:15px;background:var(--panel);
+  border:1px solid #30415f;border-radius:10px;color:white;
+  font-size:16px;margin:12px 0 18px;
 }
-.search input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border: 1px solid #526985;
-  border-radius: 9px;
-  background: #101b30;
-  color: white;
-  font-size: 15px;
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.filter{
+  padding:10px 15px;border-radius:8px;
+  background:var(--panel);border:1px solid #30415f;
+  color:white;cursor:pointer;
 }
-.search button, .btn {
-  border: 0;
-  border-radius: 9px;
-  background: var(--blue);
-  color: white;
-  padding: 13px 19px;
-  font-weight: bold;
-  cursor: pointer;
+.filter.active,.filter:hover{background:var(--blue);border-color:var(--blue)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:18px;
 }
-main { max-width: 1150px; margin: auto; padding: 0 22px 60px; }
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin: 42px 0 20px;
+.card{
+  background:var(--panel);border:1px solid #253550;
+  border-radius:14px;overflow:hidden;transition:.2s;
 }
-h2 { font-size: 25px; margin: 0; }
-.section-head p { color: var(--muted); font-size: 13px; }
-.filters { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
-.filter {
-  background: var(--panel);
-  border: 1px solid #293953;
-  color: var(--muted);
-  padding: 9px 15px;
-  border-radius: 20px;
-  cursor: pointer;
+.card:hover{transform:translateY(-4px);border-color:#4389ff}
+.game-art{
+  height:125px;display:flex;align-items:center;justify-content:center;
+  font-size:48px;background:linear-gradient(135deg,#203b67,#17233d);
 }
-.filter.active, .filter:hover {
-  background: #214d86;
-  color: white;
-  border-color: var(--blue);
+.card-content{padding:18px}
+.card h3{margin:0 0 10px;font-size:19px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6;min-height:44px}
+.tag{
+  display:inline-block;padding:5px 9px;border-radius:6px;
+  background:#203c5b;color:#83c8ff;font-size:11px;margin:3px 3px 3px 0;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 17px;
+.rating{color:#ffd36b;font-size:14px;margin:10px 0}
+.card a{color:var(--cyan);text-decoration:none;font-weight:bold;font-size:14px}
+.promo{
+  background:linear-gradient(120deg,#17243c,#182d48);
+  padding:23px;border:1px solid #30476a;border-radius:13px;
 }
-.card {
-  background: var(--panel);
-  border: 1px solid #263650;
-  border-radius: 13px;
-  overflow: hidden;
-  transition: .2s;
+.promo h3{margin-top:0}
+.promo p{color:var(--muted);line-height:1.6}
+.promo a{color:var(--cyan);text-decoration:none;font-weight:bold}
+.article{
+  padding:20px;background:var(--panel);border-radius:12px;
+  border:1px solid #253550;
 }
-.card:hover { transform: translateY(-4px); border-color: var(--blue); }
-.cover {
-  height: 125px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 42px;
-  background: linear-gradient(135deg,#193c67,#20264d);
+.article p{color:var(--muted);line-height:1.6}
+.article a{color:var(--cyan);text-decoration:none}
+footer{
+  border-top:1px solid #253550;padding:35px 20px;
+  text-align:center;color:var(--muted);margin-top:60px;
 }
-.card:nth-child(2n) .cover { background: linear-gradient(135deg,#35406b,#173c4c); }
-.card:nth-child(3n) .cover { background: linear-gradient(135deg,#553365,#1c3156); }
-.card-content { padding: 15px; }
-.card h3 { margin: 0 0 8px; font-size: 17px; }
-.card p { color: var(--muted); font-size: 13px; line-height: 1.5; min-height: 40px; }
-.pill {
-  display: inline-block;
-  background: #183e37;
-  color: #7af0c1;
-  padding: 5px 8px;
-  border-radius: 5px;
-  font-size: 11px;
-  margin-bottom: 10px;
-}
-.card .btn { display: block; text-align: center; margin-top: 13px; font-size: 13px; }
-.empty { display:none; color: var(--muted); padding: 25px 0; }
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 17px;
-}
-.info {
-  padding: 22px;
-  background: var(--panel);
-  border: 1px solid #263650;
-  border-radius: 13px;
-}
-.info .emoji { font-size: 28px; }
-.info p { color: var(--muted); font-size: 14px; line-height: 1.6; }
-.notice {
-  margin-top: 35px;
-  padding: 18px;
-  border: 1px solid #35445e;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-footer {
-  border-top: 1px solid #26334b;
-  padding: 28px 20px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-footer a { color: var(--cyan); }
-@media(max-width:850px) {
-  .grid { grid-template-columns: repeat(2,1fr); }
-  .info-grid { grid-template-columns: 1fr; }
-}
-@media(max-width:520px) {
-  .nav { align-items: flex-start; flex-direction: column; }
-  nav { gap: 14px; }
-  .hero { margin: 18px 12px; padding: 45px 17px; }
-  .search { flex-direction: column; }
-  .grid { grid-template-columns: 1fr; }
-  .section-head { align-items: flex-start; flex-direction: column; }
+footer a{color:var(--cyan);text-decoration:none}
+.empty{color:var(--muted);padding:20px 0}
+@media(max-width:650px){
+  nav{justify-content:center}
+  nav a{margin:5px}
+  .hero{margin:18px 12px;padding:38px 20px}
+  .container{padding:0 14px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="nav">
-    <a class="logo" href="#">🎮 GAME<span>ZONE</span></a>
-    <nav>
-      <a href="#gry">Darmowe gry</a>
-      <a href="#promocje">Promocje</a>
-      <a href="#poradniki">Poradniki</a>
-      <a href="#onas">O nas</a>
-    </nav>
+<nav>
+  <div class="logo">GAME<span>ZONE</span> 🎮</div>
+  <div>
+    <a href="#gry">Gry</a>
+    <a href="#promocje">Promocje</a>
+    <a href="#rankingi">Rankingi</a>
+    <a href="#poradniki">Poradniki</a>
   </div>
+</nav>
 </header>
 
 <section class="hero">
-  <div class="tag">TWÓJ ŚWIAT GIER KOMPUTEROWYCH</div>
-  <h1>Odkrywaj. Graj. <span>Oszczędzaj.</span></h1>
-  <p>Darmowe gry, ciekawe propozycje i gamingowe poradniki.<br>
-  Wszystko w jednym miejscu!</p>
-  <div class="search">
-    <input id="searchInput" type="search" placeholder="Wyszukaj grę...">
-    <button onclick="searchGames()">Szukaj</button>
+  <h1>Witaj w <span>GAMEZONE</span></h1>
+  <p>
+    Twój świat gamingu w jednym miejscu! Odkrywaj darmowe gry,
+    sprawdzaj rankingi, poznawaj promocje i korzystaj z poradników.
+  </p>
+  <a class="btn" href="#gry">Odkryj gry →</a>
+</section>
+
+<section class="container" id="gry">
+  <h2 class="section-title">🎮 Katalog gier</h2>
+  <p class="subtitle">Znajdź swoją następną ulubioną grę.</p>
+
+  <input id="search" class="search" type="search"
+    placeholder="🔎 Wyszukaj grę...">
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">Wszystkie</button>
+    <button class="filter" data-filter="akcja">Akcja</button>
+    <button class="filter" data-filter="strategia">Strategia</button>
+    <button class="filter" data-filter="sport">Sport</button>
+    <button class="filter" data-filter="mmo">MMO</button>
+  </div>
+
+  <div class="grid" id="games">
+
+    <article class="card" data-category="mmo akcja">
+      <div class="game-art">✈️</div>
+      <div class="card-content">
+        <h3>War Thunder</h3>
+        <span class="tag">MMO</span><span class="tag">Wojskowa</span>
+        <p>Wielkie bitwy z udziałem samolotów, czołgów i okrętów.</p>
+        <div class="rating">★ ★ ★ ★ ☆</div>
+        <a href="https://store.steampowered.com/app/236390/"
+        target="_blank" rel="noopener">Zobacz grę →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="strategia akcja">
+      <div class="game-art">⚔️</div>
+      <div class="card-content">
+        <h3>Dota 2</h3>
+        <span class="tag">Strategia</span><span class="tag">MOBA</span>
+        <p>Rywalizacyjna gra drużynowa z wieloma bohaterami.</p>
+        <div class="rating">★ ★ ★ ★ ☆</div>
+        <a href="https://store.steampowered.com/app/570/"
+        target="_blank" rel="noopener">Zobacz grę →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="akcja">
+      <div class="game-art">🔫</div>
+      <div class="card-content">
+        <h3>Counter-Strike 2</h3>
+        <span class="tag">Akcja</span><span class="tag">FPS</span>
+        <p>Taktyczna rywalizacja drużynowa w znanej serii CS.</p>
+        <div class="rating">★ ★ ★ ★ ☆</div>
+        <a href="https://store.steampowered.com/app/730/"
+        target="_blank" rel="noopener">Zobacz grę →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="sport akcja">
+      <div class="game-art">🏹</div>
+      <div class="card-content">
+        <h3>Brawlhalla</h3>
+        <span class="tag">Akcja</span><span class="tag">Bijatyka</span>
+        <p>Dynamiczne pojedynki i zabawa ze znajomymi.</p>
+        <div class="rating">★ ★ ★ ★ ☆</div>
+        <a href="https://store.steampowered.com/app/291550/"
+        target="_blank" rel="noopener">Zobacz grę →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="strategia">
+      <div class="game-art">🏰</div>
+      <div class="card-content">
+        <h3>OpenTTD</h3>
+        <span class="tag">Strategia</span>
+        <p>Buduj sieć transportową, rozwijaj miasta i zarządzaj firmą.</p>
+        <div class="rating">★ ★ ★ ★ ☆</div>
+        <a href="https://www.openttd.org/"
+        target="_blank" rel="noopener">Zobacz grę →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="strategia">
+      <div class="game-art">🌍</div>
+      <div class="card-content">
+        <h3>0 A.D.</h3>
+        <span class="tag">Strategia</span>
+        <p>Rozwijaj cywilizację i dowódź armią w historycznym świecie.</p>
+        <div class="rating">★ ★ ★ ★ ☆</div>
+        <a href="https://play0ad.com/"
+        target="_blank" rel="noopener">Zobacz grę →</a>
+      </div>
+    </article>
+
+  </div>
+  <p class="empty" id="empty" hidden>Nie znaleziono gier.</p>
+</section>
+
+<section class="container" id="promocje">
+  <h2 class="section-title">🔥 Promocje i darmowe gry</h2>
+  <p class="subtitle">Sprawdzaj oferty w oficjalnych sklepach.</p>
+  <div class="grid">
+    <div class="promo">
+      <h3>🟦 Steam</h3>
+      <p>Promocje, darmowe gry i wydarzenia na Steam.</p>
+      <a href="https://store.steampowered.com/"
+      target="_blank" rel="noopener">Odwiedź Steam →</a>
+    </div>
+    <div class="promo">
+      <h3>🟪 Epic Games</h3>
+      <p>Sprawdź aktualną ofertę darmowych gier Epic Games.</p>
+      <a href="https://store.epicgames.com/pl/free-games"
+      target="_blank" rel="noopener">Darmowe gry →</a>
+    </div>
+    <div class="promo">
+      <h3>🟩 GOG</h3>
+      <p>Odkrywaj gry komputerowe i oferty specjalne.</p>
+      <a href="https://www.gog.com/"
+      target="_blank" rel="noopener">Odwiedź GOG →</a>
+    </div>
+  </div>
+  <p class="subtitle">Oferty mogą się zmieniać. Sprawdź cenę i warunki w sklepie.</p>
+</section>
+
+<section class="container" id="rankingi">
+  <h2 class="section-title">🏆 Ranking redakcyjny</h2>
+  <p class="subtitle">Przykładowe zestawienie redakcji GAMEZONE.</p>
+  <div class="grid">
+    <div class="article">
+      <h3>🥇 War Thunder</h3>
+      <p>Za rozbudowaną rozgrywkę i różnorodność pojazdów.</p>
+    </div>
+    <div class="article">
+      <h3>🥈 Dota 2</h3>
+      <p>Za strategiczną głębię i rozgrywkę drużynową.</p>
+    </div>
+    <div class="article">
+      <h3>🥉 OpenTTD</h3>
+      <p>Za kreatywne budowanie i zarządzanie transportem.</p>
+    </div>
   </div>
 </section>
 
-<main>
-  <section id="gry">
-    <div class="section-head">
-      <h2>🔥 Darmowe gry</h2>
-      <p>Wybierz coś dla siebie</p>
-    </div>
-
-    <div class="filters">
-      <button class="filter active" data-filter="all">Wszystkie</button>
-      <button class="filter" data-filter="akcja">Akcja</button>
-      <button class="filter" data-filter="strategia">Strategia</button>
-      <button class="filter" data-filter="sport">Sport</button>
-    </div>
-
-    <div class="grid" id="gameGrid">
-      <article class="card" data-category="akcja" data-name="war thunder">
-        <div class="cover">✈️</div>
-        <div class="card-content">
-          <span class="pill">Darmowa gra</span>
-          <h3>War Thunder</h3>
-          <p>Wielkie bitwy z udziałem pojazdów wojskowych.</p>
-          <a class="btn" href="https://store.steampowered.com/app/236390/War_Thunder/" target="_blank" rel="noopener">Zobacz grę</a>
-        </div>
-      </article>
-
-      <article class="card" data-category="strategia" data-name="dota 2">
-        <div class="cover">🛡️</div>
-        <div class="card-content">
-          <span class="pill">Darmowa gra</span>
-          <h3>Dota 2</h3>
-          <p>Strategiczna gra drużynowa z wieloma bohaterami.</p>
-          <a class="btn" href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noopener">Zobacz grę</a>
-        </div>
-      </article>
-
-      <article class="card" data-category="akcja" data-name="counter strike 2">
-        <div class="cover">🎯</div>
-        <div class="card-content">
-          <span class="pill">Darmowa gra</span>
-          <h3>Counter-Strike 2</h3>
-          <p>Taktyczna rywalizacja drużynowa.</p>
-          <a class="btn" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">Zobacz grę</a>
-        </div>
-      </article>
-
-      <article class="card" data-category="sport" data-name="brawlhalla">
-        <div class="cover">⚔️</div>
-        <div class="card-content">
-          <span class="pill">Darmowa gra</span>
-          <h3>Brawlhalla</h3>
-          <p>Dynamiczne pojedynki i zabawa ze znajomymi.</p>
-          <a class="btn" href="https://store.steampowered.com/app/291550/Brawlhalla/" target="_blank" rel="noopener">Zobacz grę</a>
-        </div>
-      </article>
-    </div>
-    <p class="empty" id="emptyMessage">Nie znaleziono gier. Spróbuj innej nazwy.</p>
-  </section>
-
-  <section id="promocje">
-    <div class="section-head">
-      <h2>💸 Promocje na gry</h2>
-    </div>
-    <div class="info-grid">
-      <div class="info">
-        <div class="emoji">🟦</div>
-        <h3>Steam</h3>
-        <p>Sprawdź aktualne promocje i przeceny gier.</p>
-        <a class="btn" href="https://store.steampowered.com/" target="_blank" rel="noopener">Odwiedź Steam</a>
-      </div>
-      <div class="info">
-        <div class="emoji">🟪</div>
-        <h3>Epic Games</h3>
-        <p>Sprawdź ofertę darmowych gier i promocji.</p>
-        <a class="btn" href="https://store.epicgames.com/pl/" target="_blank" rel="noopener">Odwiedź Epic Games</a>
-      </div>
-      <div class="info">
-        <div class="emoji">🟩</div>
-        <h3>GOG</h3>
-        <p>Odkrywaj gry i specjalne oferty sklepu.</p>
-        <a class="btn" href="https://www.gog.com/" target="_blank" rel="noopener">Odwiedź GOG</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="poradniki">
-    <div class="section-head">
-      <h2>📚 Poradniki gamingowe</h2>
-    </div>
-    <div class="info-grid">
-      <div class="info">
-        <div class="emoji">💻</div>
-        <h3>Jak znaleźć darmowe gry?</h3>
-        <p>Poznaj legalne sposoby odkrywania darmowych gier na PC.</p>
-      </div>
-      <div class="info">
-        <div class="emoji">⚙️</div>
-        <h3>Jak poprawić wydajność?</h3>
-        <p>Poznaj podstawowe ustawienia, które pomogą w grach.</p>
-      </div>
-      <div class="info">
-        <div class="emoji">🎮</div>
-        <h3>Jak wybrać grę?</h3>
-        <p>Na co zwrócić uwagę przed pobraniem nowej gry?</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="onas">
-    <div class="section-head">
-      <h2>👾 O GAMEZONE</h2>
-    </div>
-    <div class="info">
-      <p>GAMEZONE to projekt dla graczy PC. Chcemy pomagać w odkrywaniu ciekawych gier, promocji i poradników. Strona będzie stopniowo rozwijana o nowe zestawienia i recenzje.</p>
-    </div>
-  </section>
-
-  <div class="notice">
-    <strong>Informacja:</strong> GAMEZONE jest niezależnym projektem i nie jest oficjalnie powiązany ze Steam, Epic Games ani GOG. Oferty mogą się zmieniać – przed zakupem sprawdź cenę bezpośrednio w sklepie. Linki na stronie nie są obecnie linkami afiliacyjnymi.
+<section class="container" id="poradniki">
+  <h2 class="section-title">📚 Poradniki gamingowe</h2>
+  <p class="subtitle">Przydatne informacje dla graczy.</p>
+  <div class="grid">
+    <article class="article">
+      <h3>Jak znaleźć darmowe gry na Steam?</h3>
+      <p>Dowiedz się, gdzie szukać bezpłatnych tytułów i jak sprawdzać ich wymagania.</p>
+      <a href="https://store.steampowered.com/search/?maxprice=free"
+      target="_blank" rel="noopener">Szukaj darmowych gier →</a>
+    </article>
+    <article class="article">
+      <h3>Jak sprawdzić wymagania gry?</h3>
+      <p>Przed instalacją sprawdź minimalne i zalecane wymagania sprzętowe.</p>
+      <a href="https://www.systemrequirementslab.com/"
+      target="_blank" rel="noopener">Sprawdź wymagania →</a>
+    </article>
+    <article class="article">
+      <h3>Jak bezpiecznie pobierać gry?</h3>
+      <p>Korzystaj z oficjalnych sklepów i stron producentów gier.</p>
+      <a href="https://store.steampowered.com/"
+      target="_blank" rel="noopener">Oficjalny Steam →</a>
+    </article>
   </div>
-</main>
+</section>
+
+<section class="container">
+  <h2 class="section-title">ℹ️ O GAMEZONE</h2>
+  <div class="article">
+    <p>
+      GAMEZONE to portal dla miłośników gier komputerowych.
+      Znajdziesz tu katalog gier, rankingi, promocje i poradniki.
+      Naszym celem jest pomaganie graczom w odkrywaniu ciekawych tytułów.
+    </p>
+  </div>
+</section>
 
 <footer>
-  © 2026 GAMEZONE | Projekt gamingowy
-  <br><br>
-  <a href="#onas">O nas</a> ·
-  <a href="#gry">Darmowe gry</a> ·
-  <a href="#promocje">Promocje</a>
+  <div class="logo">GAME<span>ZONE</span> 🎮</div>
+  <p>Twój świat gamingu.</p>
+  <p>© <span id="year"></span> GAMEZONE</p>
+  <p>GAMEZONE jest niezależnym projektem i nie jest powiązany ze Steam, Epic Games ani GOG.</p>
 </footer>
 
 <script>
-const cards = [...document.querySelectorAll('.card')];
-const input = document.getElementById('searchInput');
-let activeFilter = 'all';
+const search = document.getElementById("search");
+const games = [...document.querySelectorAll(".card")];
+const filters = [...document.querySelectorAll(".filter")];
+const empty = document.getElementById("empty");
+let activeFilter = "all";
 
-function updateGames() {
-  const query = input.value.toLowerCase().trim();
+function updateGames(){
+  const query = search.value.toLowerCase().trim();
   let visible = 0;
 
-  cards.forEach(card => {
-    const matchesName = card.dataset.name.includes(query);
-    const matchesCategory =
-      activeFilter === 'all' ||
-      card.dataset.category === activeFilter;
+  games.forEach(game => {
+    const matchesText = game.innerText.toLowerCase().includes(query);
+    const categories = game.dataset.category.split(" ");
+    const matchesFilter = activeFilter === "all" ||
+      categories.includes(activeFilter);
 
-    const show = matchesName && matchesCategory;
-    card.style.display = show ? '' : 'none';
-    if (show) visible++;
+    const show = matchesText && matchesFilter;
+    game.style.display = show ? "" : "none";
+    if(show) visible++;
   });
 
-  document.getElementById('emptyMessage').style.display =
-    visible ? 'none' : 'block';
+  empty.hidden = visible !== 0;
 }
 
-function searchGames() {
-  updateGames();
-  document.getElementById('gry').scrollIntoView();
-}
+search.addEventListener("input", updateGames);
 
-input.addEventListener('input', updateGames);
-
-document.querySelectorAll('.filter').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelector('.filter.active').classList.remove('active');
-    button.classList.add('active');
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
     activeFilter = button.dataset.filter;
     updateGames();
   });
 });
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
