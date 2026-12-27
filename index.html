@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GAMEZONE – odkrywaj darmowe gry komputerowe, promocje, recenzje i poradniki.">
+<title>GAMEZONE – Świat gier komputerowych</title>
+<style>
+:root {
+  --bg: #090e19;
+  --panel: #121b2c;
+  --panel2: #1a2740;
+  --text: #f3f6ff;
+  --muted: #9baac2;
+  --blue: #438cff;
+  --cyan: #31d9e8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: inherit; text-decoration: none; }
+header {
+  background: #0d1525;
+  border-bottom: 1px solid #26334b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo { font-size: 25px; font-weight: 900; }
+.logo span { color: var(--cyan); }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { color: var(--muted); font-size: 14px; }
+nav a:hover { color: white; }
+.hero {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 65px 30px;
+  border-radius: 20px;
+  background: linear-gradient(120deg,#142c53,#173c62 55%,#17223e);
+  text-align: center;
+}
+.tag {
+  color: var(--cyan);
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.hero h1 { font-size: clamp(34px,6vw,58px); margin: 15px 0; }
+.hero h1 span { color: var(--cyan); }
+.hero p { color: #d0d9eb; line-height: 1.7; }
+.search {
+  max-width: 520px;
+  margin: 27px auto 0;
+  display: flex;
+  gap: 8px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #526985;
+  border-radius: 9px;
+  background: #101b30;
+  color: white;
+  font-size: 15px;
+}
+.search button, .btn {
+  border: 0;
+  border-radius: 9px;
+  background: var(--blue);
+  color: white;
+  padding: 13px 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+main { max-width: 1150px; margin: auto; padding: 0 22px 60px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 42px 0 20px;
+}
+h2 { font-size: 25px; margin: 0; }
+.section-head p { color: var(--muted); font-size: 13px; }
+.filters { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter {
+  background: var(--panel);
+  border: 1px solid #293953;
+  color: var(--muted);
+  padding: 9px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.filter.active, .filter:hover {
+  background: #214d86;
+  color: white;
+  border-color: var(--blue);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 17px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #263650;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .2s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.cover {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  background: linear-gradient(135deg,#193c67,#20264d);
+}
+.card:nth-child(2n) .cover { background: linear-gradient(135deg,#35406b,#173c4c); }
+.card:nth-child(3n) .cover { background: linear-gradient(135deg,#553365,#1c3156); }
+.card-content { padding: 15px; }
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card p { color: var(--muted); font-size: 13px; line-height: 1.5; min-height: 40px; }
+.pill {
+  display: inline-block;
+  background: #183e37;
+  color: #7af0c1;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.card .btn { display: block; text-align: center; margin-top: 13px; font-size: 13px; }
+.empty { display:none; color: var(--muted); padding: 25px 0; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+.info {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid #263650;
+  border-radius: 13px;
+}
+.info .emoji { font-size: 28px; }
+.info p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.notice {
+  margin-top: 35px;
+  padding: 18px;
+  border: 1px solid #35445e;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+footer {
+  border-top: 1px solid #26334b;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer a { color: var(--cyan); }
+@media(max-width:850px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .info-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:520px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  nav { gap: 14px; }
+  .hero { margin: 18px 12px; padding: 45px 17px; }
+  .search { flex-direction: column; }
+  .grid { grid-template-columns: 1fr; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#">🎮 GAME<span>ZONE</span></a>
+    <nav>
+      <a href="#gry">Darmowe gry</a>
+      <a href="#promocje">Promocje</a>
+      <a href="#poradniki">Poradniki</a>
+      <a href="#onas">O nas</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="tag">TWÓJ ŚWIAT GIER KOMPUTEROWYCH</div>
+  <h1>Odkrywaj. Graj. <span>Oszczędzaj.</span></h1>
+  <p>Darmowe gry, ciekawe propozycje i gamingowe poradniki.<br>
+  Wszystko w jednym miejscu!</p>
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Wyszukaj grę...">
+    <button onclick="searchGames()">Szukaj</button>
+  </div>
+</section>
+
+<main>
+  <section id="gry">
+    <div class="section-head">
+      <h2>🔥 Darmowe gry</h2>
+      <p>Wybierz coś dla siebie</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">Wszystkie</button>
+      <button class="filter" data-filter="akcja">Akcja</button>
+      <button class="filter" data-filter="strategia">Strategia</button>
+      <button class="filter" data-filter="sport">Sport</button>
+    </div>
+
+    <div class="grid" id="gameGrid">
+      <article class="card" data-category="akcja" data-name="war thunder">
+        <div class="cover">✈️</div>
+        <div class="card-content">
+          <span class="pill">Darmowa gra</span>
+          <h3>War Thunder</h3>
+          <p>Wielkie bitwy z udziałem pojazdów wojskowych.</p>
+          <a class="btn" href="https://store.steampowered.com/app/236390/War_Thunder/" target="_blank" rel="noopener">Zobacz grę</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="strategia" data-name="dota 2">
+        <div class="cover">🛡️</div>
+        <div class="card-content">
+          <span class="pill">Darmowa gra</span>
+          <h3>Dota 2</h3>
+          <p>Strategiczna gra drużynowa z wieloma bohaterami.</p>
+          <a class="btn" href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noopener">Zobacz grę</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="akcja" data-name="counter strike 2">
+        <div class="cover">🎯</div>
+        <div class="card-content">
+          <span class="pill">Darmowa gra</span>
+          <h3>Counter-Strike 2</h3>
+          <p>Taktyczna rywalizacja drużynowa.</p>
+          <a class="btn" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">Zobacz grę</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="sport" data-name="brawlhalla">
+        <div class="cover">⚔️</div>
+        <div class="card-content">
+          <span class="pill">Darmowa gra</span>
+          <h3>Brawlhalla</h3>
+          <p>Dynamiczne pojedynki i zabawa ze znajomymi.</p>
+          <a class="btn" href="https://store.steampowered.com/app/291550/Brawlhalla/" target="_blank" rel="noopener">Zobacz grę</a>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="emptyMessage">Nie znaleziono gier. Spróbuj innej nazwy.</p>
+  </section>
+
+  <section id="promocje">
+    <div class="section-head">
+      <h2>💸 Promocje na gry</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info">
+        <div class="emoji">🟦</div>
+        <h3>Steam</h3>
+        <p>Sprawdź aktualne promocje i przeceny gier.</p>
+        <a class="btn" href="https://store.steampowered.com/" target="_blank" rel="noopener">Odwiedź Steam</a>
+      </div>
+      <div class="info">
+        <div class="emoji">🟪</div>
+        <h3>Epic Games</h3>
+        <p>Sprawdź ofertę darmowych gier i promocji.</p>
+        <a class="btn" href="https://store.epicgames.com/pl/" target="_blank" rel="noopener">Odwiedź Epic Games</a>
+      </div>
+      <div class="info">
+        <div class="emoji">🟩</div>
+        <h3>GOG</h3>
+        <p>Odkrywaj gry i specjalne oferty sklepu.</p>
+        <a class="btn" href="https://www.gog.com/" target="_blank" rel="noopener">Odwiedź GOG</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="poradniki">
+    <div class="section-head">
+      <h2>📚 Poradniki gamingowe</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info">
+        <div class="emoji">💻</div>
+        <h3>Jak znaleźć darmowe gry?</h3>
+        <p>Poznaj legalne sposoby odkrywania darmowych gier na PC.</p>
+      </div>
+      <div class="info">
+        <div class="emoji">⚙️</div>
+        <h3>Jak poprawić wydajność?</h3>
+        <p>Poznaj podstawowe ustawienia, które pomogą w grach.</p>
+      </div>
+      <div class="info">
+        <div class="emoji">🎮</div>
+        <h3>Jak wybrać grę?</h3>
+        <p>Na co zwrócić uwagę przed pobraniem nowej gry?</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="onas">
+    <div class="section-head">
+      <h2>👾 O GAMEZONE</h2>
+    </div>
+    <div class="info">
+      <p>GAMEZONE to projekt dla graczy PC. Chcemy pomagać w odkrywaniu ciekawych gier, promocji i poradników. Strona będzie stopniowo rozwijana o nowe zestawienia i recenzje.</p>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Informacja:</strong> GAMEZONE jest niezależnym projektem i nie jest oficjalnie powiązany ze Steam, Epic Games ani GOG. Oferty mogą się zmieniać – przed zakupem sprawdź cenę bezpośrednio w sklepie. Linki na stronie nie są obecnie linkami afiliacyjnymi.
+  </div>
+</main>
+
+<footer>
+  © 2026 GAMEZONE | Projekt gamingowy
+  <br><br>
+  <a href="#onas">O nas</a> ·
+  <a href="#gry">Darmowe gry</a> ·
+  <a href="#promocje">Promocje</a>
+</footer>
+
+<script>
+const cards = [...document.querySelectorAll('.card')];
+const input = document.getElementById('searchInput');
+let activeFilter = 'all';
+
+function updateGames() {
+  const query = input.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesName = card.dataset.name.includes(query);
+    const matchesCategory =
+      activeFilter === 'all' ||
+      card.dataset.category === activeFilter;
+
+    const show = matchesName && matchesCategory;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  document.getElementById('emptyMessage').style.display =
+    visible ? 'none' : 'block';
+}
+
+function searchGames() {
+  updateGames();
+  document.getElementById('gry').scrollIntoView();
+}
+
+input.addEventListener('input', updateGames);
+
+document.querySelectorAll('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelector('.filter.active').classList.remove('active');
+    button.classList.add('active');
+    activeFilter = button.dataset.filter;
+    updateGames();
+  });
+});
+</script>
+
+</body>
+</html>
